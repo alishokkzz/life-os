@@ -1,15 +1,19 @@
 # LIFE OS
 
-Local-first personal workspace PWA. Initial build focuses on tasks, dashboard, projects, notes, calendar, journal, finance and backup.
+LIFE OS is a private, local-first personal workspace PWA.
 
-## Run
-`npm install` then `npm run dev` (Node 20+).
+## What is implemented
 
-## Current status
-- Local IndexedDB storage via Dexie
-- Tasks, projects, events, notes, journal, finance and places
-- JSON export/import and CSV finance export
-- PWA shell cache and responsive UI
-- GitHub Pages workflow
+- IndexedDB persistence via Dexie; version 2 preserves existing task and note data.
+- Responsive desktop sidebar and touch-friendly mobile navigation.
+- Create, update and delete flows for tasks, projects, calendar events, notes, journal entries, transactions, places and life areas.
+- Live dashboard, global search, task completion, theme preference, JSON backup/import and finance CSV export.
+- PWA manifest, offline service-worker shell cache, and GitHub Pages workflow.
 
-Cloud synchronization and Supabase authentication are not yet implemented. Calendar integrations/ICS import remain roadmap items.
+## Run locally
+
+Node 20+ is required. Run `npm install`, then `npm run dev`. `npm run build` performs the TypeScript check and production build.
+
+## Optional Supabase sync
+
+Cloud sync is intentionally not enabled without a project and credentials. Apply `supabase/schema.sql` in the Supabase SQL editor. A future browser client must use only the project URL and anon key from a local `.env` (never commit it and never expose a service-role key). The supplied RLS policy limits every row to its authenticated owner.
