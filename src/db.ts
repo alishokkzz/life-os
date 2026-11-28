@@ -1,0 +1,1 @@
+import Dexie,{type Table}from'dexie';export type Item={id:string,title:string,done?:boolean,created:string};class LifeDB extends Dexie{tasks!:Table<Item>;notes!:Table<Item>;constructor(){super('life-os');this.version(1).stores({tasks:'id,done,created',notes:'id,created'});}}export const db=new LifeDB();
