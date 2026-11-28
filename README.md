@@ -1,18 +1,26 @@
 # LIFE OS
 
-LIFE OS is a private, local-first personal workspace PWA.
+LIFE OS is a private, local-first personal workspace PWA for the everyday pieces of life: tasks, time, writing, money, places and habits.
 
-## What is implemented
+## Included
 
-- IndexedDB persistence via Dexie; version 2 preserves existing task and note data.
-- Responsive desktop sidebar and touch-friendly mobile navigation.
-- Create, update and delete flows for tasks, projects, calendar events, notes, journal entries, transactions, places and life areas.
-- Live dashboard, global search, task completion, theme preference, JSON backup/import and finance CSV export.
-- PWA manifest, offline service-worker shell cache, and GitHub Pages workflow.
+- IndexedDB persistence through Dexie, with migrations that retain existing task and note data.
+- Local profile sign-in using a salted Web Crypto password hash. This is a browser convenience gate, not device encryption or cloud authentication.
+- Responsive workspace with a desktop sidebar, mobile navigation, edit/delete actions, global search, dashboard cards and habit check-ins.
+- Custom settings: light/dark/system theme, accent colour, compact/comfortable/spacious density, text size and selectable dashboard widgets.
+- Tasks and events support a reminder date/time. With browser permission, LIFE OS sends actual Web Notifications while the app is open.
+- Standard `.ics` calendar import/export for Apple Calendar / iPhone and other compatible calendar applications.
+- JSON backup/import and finance CSV export.
 
-## Run locally
+## iPhone / Apple Calendar
 
-Node 20+ is required. Run `npm install`, then `npm run dev`. `npm run build` performs the TypeScript check and production build.
+In **Settings → Apple Calendar / iOS**, export an `.ics` file. Open it on the iPhone and select **Add All** to add the events to Apple Calendar. Import an `.ics` export from Apple Calendar back into LIFE OS from the same settings card.
+
+Direct two-way iCloud syncing is deliberately not implemented: it needs Apple-authorized CalDAV credentials or a server-side OAuth/CalDAV service, neither of which is safe to store in a browser-only app. Likewise, browser notification timers cannot guarantee an alert after the browser/PWA has been fully stopped by iOS.
+
+## Run and verify
+
+Node 20+ is required. Run `npm install`, `npm run test`, then `npm run build`.
 
 ## Optional Supabase sync
 
